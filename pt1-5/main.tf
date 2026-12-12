@@ -18,7 +18,6 @@ resource "aws_subnet" "public" {
   vpc_id                     = aws_vpc.main.id
   cidr_block                 = "10.0.${100 + count.index}.0/24"  # Assigna un rang d'adreces IP diferent a cada subxarxa pública.
   map_public_ip_on_launch    = true
-  availability_zone          = data.aws_availability_zones.available.names[count.index]
   tags = {
     Name = "${var.project_name}-public-subnet-${count.index + 1}"
   }
@@ -30,7 +29,6 @@ resource "aws_subnet" "private" {
   count                = var.subnet_count
   vpc_id               = aws_vpc.main.id
   cidr_block           = "10.0.${count.index}.0/24"  # Assigna un rang CIDR diferent a cada subxarxa privada.
-  availability_zone    = data.aws_availability_zones.available.names[count.index]
   tags = {
     Name = "${var.project_name}-private-subnet-${count.index + 1}"
   }
