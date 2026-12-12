@@ -58,7 +58,7 @@ resource "aws_route_table" "public" {
 
 # Associar la taula de rutes públiques a cadascuna de les subxarxes públiques. Count per crear una associació per cada subxarxa pública, de manera que totes puguin utilitzar l'Internet Gateway per sortir a Internet. 
 
-resource "aws_route_table_association" "public" { #######
+resource "aws_route_table_association" "public" {
   count = var.subnet_count
   subnet_id = aws_subnet.public[count.index].id
   route_table_id = aws_route_table.public.id
@@ -120,7 +120,8 @@ resource "aws_instance" "public_instances" {
   subnet_id     = element(aws_subnet.public.*.id, count.index % var.subnet_count) # Distribueix les instàncies entre les subxarxes públiques.
   
     # Assigna el grup de seguretat a les instàncies.
-  security_groups = [aws_security_group.ec2_sg.name]
+  vpc_security_group_ids = [aws_security_group.ec2_sg.id]
+  depends_on = [aws_route_table_association.public]
   tags = {
     Name = "${var.project_name}-public-ec2-${count.index + 1}"
   }
