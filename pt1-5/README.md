@@ -5,16 +5,24 @@ L'objectiu d'aquesta pràctica és crear una infraestructura bàsica en AWS usan
 
 ### La infraestructura debe estar formada por: 
 
-- Una VPC
-- 2 subxarxes públiques
-- 2 subxarxes privades
-- Una internet Gateway
-- Una taula de rutes per a les subxarxes públiques
-- Un security group
-- Intsancias EC2 públiques
-- Instàncies EC2 privades
-- Un bucket s3 creat de manera condicional
-- Outputs per a poder consultar la informació de les instàncies i del bucket
+- region: Regió.
+
+- project_name: Nom del projecte.
+
+- instance_count: Defineix quantes instàncies per subnet.
+
+- subnet_count: Defeneix quantes subnets hi ha per cada tipus (privat i públiques).
+
+- instance_type: El tipus de la instància, generalment t3.micro.
+
+- instance_ami: Cadena de text representant la imatge d'AWS.
+
+- create_s3_bucket: (per crear bucket S3 condicionalment)
+
+- vpc_cidr: Xarxa en notació CIDR per la xarxa: 10.0.0.0 amb màscara 255.255.0.0.
+
+- my_ip: Xarxa en notació CIDR que representa la xarxa la qual es permet conexió SSH. Per defecte seran totes les xarxes.
+
 
 Aquesta infraestructura usa variables per a poder diferenciar els valors que puguin modificar-se sense haver de canviar els recursos de terraform
 
