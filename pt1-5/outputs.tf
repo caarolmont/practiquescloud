@@ -31,5 +31,5 @@ output "private_instance_ips" {
 # Mostrar el nom del bucket S3 si s'ha creat. Això permetrà identificar el bucket S3 creat amb el nom especificat a la variable project_name.
 output "s3_bucket_name" {
     description = "Nom del bucket S3 creat"
-    value       = aws_s3_bucket.project_bucket[0].bucket
+    value       = var.create_s3_bucket ? try(aws_s3_bucket.bucket[0].bucket, "") : ""
 }
