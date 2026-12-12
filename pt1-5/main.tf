@@ -91,7 +91,7 @@ resource "aws_security_group" "ec2_sg" {
     from_port   = -1
     to_port     = -1
     protocol    = "icmp"
-    cidr_blocks = [var.my_ip] # Permet connexions ICMP (ping) només des de la IP pública especificada a la variable my_ip.
+    cidr_blocks = [var.vpc_cidr] # Permet connexions ICMP (ping) només des de la IP pública especificada a la variable my_ip.
     }
 
   egress {
