@@ -70,7 +70,7 @@ resource "aws_route_table_association" "public" { #######
 
 resource "aws_security_group" "ec2_sg" {
   name        = "${var.project_name}-sg"
-  description = "Security group per a les instàncies EC2"
+  description = "Security group per a les instancies EC2"
   vpc_id      = aws_vpc.main.id
 
   ingress {
