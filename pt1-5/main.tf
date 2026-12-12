@@ -139,7 +139,7 @@ resource "aws_instance" "private_instances" {
   subnet_id     = element(aws_subnet.private.*.id, count.index % var.subnet_count) # Distribueix les instàncies entre les subxarxes privades.
   
     # Assigna el grup de seguretat a les instàncies.
-  security_groups = [aws_security_group.ec2_sg.name]
+  vpc_security_group_ids = [aws_security_group.ec2_sg.id]
   tags = {
     Name = "${var.project_name}-private-ec2-${count.index + 1}"
   }
