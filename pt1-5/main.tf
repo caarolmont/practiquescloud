@@ -148,6 +148,11 @@ resource "aws_instance" "private_instances" {
 # PAS 4. Crear bucket s3 només si la variable create_s3_bucket és certa. Això permet controlar la creació del bucket mitjançant una variable de configuració.
 
 resource "aws_s3_bucket" "my_bucket" {
-  count = var.create_s3_bucket ? 1 : 0 # Crea el bucket només si create_s3_bucket és cert.
-  bucket = "${var.project_name}-bucket"
+  count = var.create_s3_bucket ? 1 : 0
+
+  bucket_prefix = "${lower(var.project_name)}-bucket-"
+
+  tags = {
+    Name = "${lower(var.project_name)}-bucket"
+  }
 }
