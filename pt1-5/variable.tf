@@ -3,46 +3,46 @@
 
 variable "region" {
   description = "Regio d'AWS"
-  type = string
-  default = "us-east-1"
+  type        = string
+  default     = "us-east-1"
 }
 
 # PROJECT_NAME: Nom del projecte que s'utilitzarà per identificar els recursos mitjançant tags.
 
 variable "project_name" {
   description = "Nom del projecte"
-  type = string
-  default = "carolina-terraform"
+  type        = string
+  default     = "carolina-terraform"
 }
 
 # INSTANCE_COUNT: Nombre d'instancies per cada subnet (privada i publica). Per defecte 2.
 variable "instance_count" {
   description = "Instancies per cada subnet"
-  type = number
-  default = 2
+  type        = number
+  default     = 2
 }
 # SUBNET_COUNT: Nombre de subnets per tipus (privada i publica). Per defecte 2.
 
 variable "subnet_count" {
   description = "Subnets per cada tipus (privada i publica)"
-  type = number
-  default = 2
+  type        = number
+  default     = 2
 }
 
 #INSTANCE_TYPE: Tipus d'instancia.
 
 variable "instance_type" {
   description = "Tipus d'instancia"
-  type = string
-  default = "t3.micro"
+  type        = string
+  default     = "t3.micro"
 }
 
 # INSTANCE_AMI: Cadena de text representant la imatge d'AWS.
 
 variable "instance_ami" {
   description = "AMI - Amazon Linux "
-  type = string
-  default = "ami-0567589d25e06853e"
+  type        = string
+  default     = "ami-0567589d25e06853e"
 }
 
 # CREATE_S3_BUCKET: Variable booleana per decidir si es crea un Bucket S3 o no. Per defecte true.
