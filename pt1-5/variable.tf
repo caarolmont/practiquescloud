@@ -19,7 +19,7 @@ variable "project_name" {
 variable "instance_count" {
   description = "Instancies per cada subnet"
   type        = number
-  default     = 2
+  default     = 1
 }
 # SUBNET_COUNT: Nombre de subnets per tipus (privada i publica). Per defecte 2.
 
