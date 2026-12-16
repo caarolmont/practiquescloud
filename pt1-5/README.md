@@ -56,6 +56,20 @@ Permet definir valors com:
 - CIDR de la VPC
 - IP permesa per a SSH
 
+
+
+| VARIABLE | TIPUS | VALOR USAT |
+| --- | --- | :---: |
+| regió | string | us-east-1 |
+| project_name| string| carolina-terraform |
+| instance_count | number | 2 |
+| subnet_count | number | 2 |
+| instance_type | string | t3.micro |
+| instance_ami | string | ami-0567589d25e06853e |
+| create_s3_bucket | bool | true |
+| vpc_cidr | string | 10.0.0.0/16 |
+| my_ip | string | 0.0.0.0/0 |
+
 ----
 
 #### `provider.tf`  Defineix el proveïdor de terraform que s'utilitzarà, en aquest cas s'usa el proveïdor de AWS.
@@ -106,7 +120,7 @@ La regió no està en proveïdor, s'obté mitjançant la variable
 
 Dins hi ha:
 
-- ANEU de les instàncies
+- ID de les instàncies
 - IP privada de les instàncies
 - IP pública de les instàncies
 - Nom del bucket S3
@@ -116,24 +130,6 @@ Dins hi ha:
 #### `README.md`  Aquí està explicada la pràctica, la infraestructura que s'ha creat i passos necessaris per a poder usar Terraform
 	
 ---
-### Variables utilitzades
-
-Las variables que se han usado son las siguientes:
-
-
-| VARIABLE | TIPUS | VALOR USAT |
-| --- | --- | :---: |
-| regió | string | us-east-1 |
-| project_name| string| TerraformCarol |
-| instance_count | number | 2 |
-| subnet_count | number | 2 |
-| instance_type | string | t3.micro |
-| instance_ami | string | ami-0567589d25e06853e |
-| create_s3_bucket | bool | true |
-| vpc_cidr | string | 10.0.0.0/16 |
-| my_ip | string | 0.0.0.0/0 |
-
-----
 
 ### Execució de Terraform
 
