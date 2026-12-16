@@ -165,4 +165,45 @@ Las variables que se han usado son las siguientes:
 
 ### Verificació en AWS
 
+#### EC2 - INSTANCIAS
+
+
+<img src="assets/Instancias (1).png" />
+
+<img src="assets/Instancias (2).png">
+
+#### VPC I SUBNETS
+- VPC
+<img src="assets/VPC.png">
+
+- SUBNETS
+<img src="assets/Subnets.png">
+
+#### INTERNET GATEWAY I ROUTE TABLE
+
+- Internet gateway
+<img src="assets/Gateway.png">
+
+- Toute table
+<img src="assets/Route tables.png">
+
+#### SECURITY GROUP 
+
+<img src="assets/Security group.png">
+
+- Inbound rules
+<img src="assets/Indbound rules.png">
+
+- Outbound rules
+<img src="assets/Outbound rules.png">
+
+#### BUCKET S3
+
+<img src="assets/bucket S3.png">
+
+#### TERRAFORM
+
+- Terraform state list
+
+<img src="assets/Terraform state list.png">
 
