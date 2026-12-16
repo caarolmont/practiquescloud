@@ -3,7 +3,7 @@
 ## Objectiu 
 L'objectiu d'aquesta pràctica és crear una infraestructura bàsica en AWS usant terraform i evitar haver de crear cada recurs manualment des de la consola.
 
-### La infraestructura debe estar formada por: 
+### La infraestructura ha de estar formada per: 
 
 - region: Regió.
 
